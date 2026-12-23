@@ -1,21 +1,16 @@
-"""Your houseplant files your annual performance review."""
+"""Your Houseplant Writes Your Performance Review — one-line entry."""
 
-from pathlib import Path
-
-# Attendance noted; remorse is not irrigation.
-REVIEW = (
-    "Watered 14 times, 11 of them apologetically. Verdict: "
-    "well-meaning, chronically absent, retain but monitor."
-)
-CAP = 200
+# The houseplant kept receipts, and most of them say "sorry".
+ENTRY = "Watered 14 times, 11 of them apologetically. Verdict: well-meaning, chronically absent, retain but monitor."
 
 
-def review() -> None:
-    assert 1 <= len(REVIEW) <= CAP, len(REVIEW)
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(REVIEW + "\n", encoding="utf-8")
+def main() -> None:
+    assert ENTRY.strip(), "entry must not be blank"
+    assert len(ENTRY.split()) <= 25, "entry must stay within the 25-word limit"
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    review()
+    main()
